@@ -1,0 +1,4 @@
+interface:
+  display_name: "chat sdk"
+  short_description: "chat sdk開発用"
+  default_prompt: "chat sdkを開発するにあたって、スキルを読んで、ユーザーの指示を遂行してください"
