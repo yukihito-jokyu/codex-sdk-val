@@ -1,0 +1,25 @@
+services:
+  app:
+    build: .
+    ports:
+      - "3000:3000"
+    environment:
+      - DISCORD_BOT_TOKEN=${DISCORD_BOT_TOKEN}
+      - DISCORD_APPLICATION_ID=${DISCORD_APPLICATION_ID}
+      - DISCORD_PUBLIC_KEY=${DISCORD_PUBLIC_KEY}
+      - DISCORD_GUILD_ID=${DISCORD_GUILD_ID}
+      - CODEX_BASE_URL=${CODEX_BASE_URL}
+      - CODEX_API_KEY=${CODEX_API_KEY}
+      - CODEX_MODEL=${CODEX_MODEL}
+      - PORT=3000
+      - WEBHOOK_BASE_URL=http://localhost:3000
+    restart: unless-stopped
+
+  cloudflared:
+    image: cloudflare/cloudflared:2025.11.1
+    command: tunnel --no-autoupdate run
+    environment:
+      - TUNNEL_TOKEN=${TUNNEL_TOKEN}
+    depends_on:
+      - app
+    restart: unless-stopped
