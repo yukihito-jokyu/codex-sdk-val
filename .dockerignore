@@ -1,0 +1,9 @@
+node_modules
+dist
+.env
+.git
+.agents
+.codex
+*.md
+flake.nix
+flake.lock
