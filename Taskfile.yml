@@ -1,0 +1,46 @@
+version: "3"
+
+tasks:
+  dev:
+    desc: Run dev server locally
+    cmd: pnpm run dev
+
+  build:
+    desc: Build TypeScript
+    cmd: pnpm run build
+
+  start:
+    desc: Start compiled server
+    cmd: pnpm run start
+
+  up:
+    desc: Start all services with Docker Compose
+    cmd: docker compose up
+
+  up:build:
+    desc: Build and start all services
+    cmd: docker compose up --build
+
+  up:d:
+    desc: Start all services in background
+    cmd: docker compose up -d
+
+  down:
+    desc: Stop all services
+    cmd: docker compose down
+
+  typecheck:
+    desc: Type check without emitting
+    cmd: pnpm run typecheck
+
+  lint:
+    desc: Run ESLint
+    cmd: pnpm run lint
+
+  fmt:
+    desc: Format code with Prettier
+    cmd: pnpm run fmt
+
+  fmt:check:
+    desc: Check code formatting
+    cmd: pnpm run fmt:check

@@ -1,0 +1,48 @@
+{
+  "name": "sdk-val",
+  "version": "1.0.0",
+  "description": "codex-sdkの検証リポジトリ",
+  "homepage": "https://github.com/yukihito-jokyu/codex-sdk-val#readme",
+  "bugs": {
+    "url": "https://github.com/yukihito-jokyu/codex-sdk-val/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/yukihito-jokyu/codex-sdk-val.git"
+  },
+  "license": "ISC",
+  "author": "",
+  "type": "module",
+  "main": "index.ts",
+  "scripts": {
+    "dev": "node --env-file=.env --import tsx --watch src/server.ts",
+    "start": "node dist/server.js",
+    "lint": "eslint .",
+    "fmt": "prettier --write .",
+    "fmt:check": "prettier --check .",
+    "typecheck": "tsc --noEmit",
+    "build": "tsc",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/express": "^5.0.6",
+    "@types/node": "^25.6.0",
+    "eslint": "^10.2.1",
+    "eslint-config-prettier": "^10.1.8",
+    "globals": "^17.5.0",
+    "jiti": "^2.6.1",
+    "prettier": "^3.8.3",
+    "ts-node": "^10.9.2",
+    "tsx": "^4.21.0",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.59.0"
+  },
+  "dependencies": {
+    "@chat-adapter/discord": "^4.26.0",
+    "@chat-adapter/state-memory": "^4.26.0",
+    "@openai/codex-sdk": "^0.122.0",
+    "chat": "^4.26.0",
+    "express": "^5.2.1"
+  }
+}
